@@ -1,0 +1,272 @@
+#main-navbar {
+  background: rgba(250, 249, 246, .97) !important;
+  box-shadow: 0 2px 16px rgba(32, 38, 33, .08);
+  color: var(--wedding-ink) !important;
+}
+
+#main-navbar .wedding-brand,
+#main-navbar .wedding-menu a,
+#main-navbar .wedding-menu-placeholder {
+  color: var(--wedding-ink);
+}
+
+#main-navbar .wedding-menu .wedding-menu-rsvp {
+  border-color: rgba(51, 58, 53, .55);
+}
+
+#main-navbar .wedding-menu-toggle span {
+  background: var(--wedding-ink);
+}
+
+.wedding-quiz-page > .wedding-quiz-shell {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 120px 24px 72px;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(211, 224, 234, .45), transparent 34%),
+    #f2f0eb;
+  text-align: center;
+}
+
+.wedding-quiz-page > .wedding-quiz-shell::before,
+.wedding-quiz-page > .wedding-quiz-shell::after {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border: 1px solid rgba(154, 128, 100, .24);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.wedding-quiz-page > .wedding-quiz-shell::before {
+  top: 16%;
+  left: 8%;
+}
+
+.wedding-quiz-page > .wedding-quiz-shell::after {
+  right: 8%;
+  bottom: 12%;
+  width: 82px;
+  height: 82px;
+}
+
+.wedding-quiz-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 680px);
+}
+
+.wedding-quiz-intro h1 {
+  margin: 0;
+  color: var(--wedding-ink);
+  font-family: romantica, Georgia, serif;
+  font-size: clamp(3.4rem, 9vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.wedding-quiz-lead {
+  margin: 22px 0 0;
+  color: var(--wedding-muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.wedding-quiz-start {
+  margin-top: 34px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wedding-quiz-card,
+.wedding-quiz-result {
+  padding: clamp(28px, 6vw, 54px);
+  border: 1px solid rgba(154, 128, 100, .24);
+  background: rgba(250, 249, 246, .92);
+  box-shadow: 0 18px 60px rgba(32, 38, 33, .08);
+}
+
+.wedding-quiz-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--wedding-muted);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.wedding-quiz-progress-track {
+  width: min(50%, 210px);
+  height: 4px;
+  overflow: hidden;
+  background: #e5e1d9;
+}
+
+.wedding-quiz-progress-track span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: var(--wedding-accent);
+  transition: width .25s ease;
+}
+
+.wedding-quiz-question,
+.wedding-quiz-result h2 {
+  margin: 36px 0 26px;
+  color: var(--wedding-ink);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.wedding-quiz-question {
+  font-family: champagne-limousine, Arial, sans-serif;
+}
+
+.wedding-quiz-result h2 {
+  font-family: romantica, Georgia, serif;
+}
+
+.wedding-quiz-answers {
+  display: grid;
+  gap: 12px;
+}
+
+.wedding-quiz-answer {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(51, 58, 53, .24);
+  background: transparent;
+  color: var(--wedding-ink);
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.wedding-quiz-answer:hover:not(:disabled),
+.wedding-quiz-answer:focus-visible {
+  border-color: var(--wedding-accent);
+  background: #f2f0eb;
+}
+
+.wedding-quiz-answer:focus-visible,
+.wedding-quiz-start:focus-visible,
+.wedding-quiz-next:focus-visible,
+.wedding-quiz-result .wedding-button:focus-visible {
+  outline: 2px solid var(--wedding-accent);
+  outline-offset: 3px;
+}
+
+.wedding-quiz-answer:disabled {
+  cursor: default;
+}
+
+.wedding-quiz-answer.is-correct {
+  border-color: #647b59;
+  background: #edf2e9;
+}
+
+.wedding-quiz-answer.is-incorrect {
+  border-color: #a5685d;
+  background: #f6ece9;
+}
+
+.wedding-quiz-feedback {
+  min-height: 1.5em;
+  margin: 20px 0 0;
+  color: var(--wedding-muted);
+  font-size: .95rem;
+}
+
+.wedding-quiz-image {
+  margin: 22px auto 0;
+}
+
+.wedding-quiz-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.wedding-quiz-next {
+  margin-top: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wedding-quiz-result h2 {
+  margin: 12px 0 16px;
+}
+
+.wedding-quiz-result > p:not(.wedding-eyebrow) {
+  color: var(--wedding-muted);
+  line-height: 1.7;
+}
+
+.wedding-quiz-result .wedding-button {
+  background: transparent;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  #main-navbar .wedding-menu {
+    background: rgba(250, 249, 246, .98);
+  }
+
+  #main-navbar .wedding-menu a,
+  #main-navbar .wedding-menu-placeholder {
+    border-color: rgba(51, 58, 53, .14);
+  }
+
+  #main-navbar .wedding-menu .wedding-menu-rsvp {
+    border-color: rgba(51, 58, 53, .55);
+  }
+}
+
+@media (max-width: 600px) {
+  .wedding-quiz-page > .wedding-quiz-shell {
+    min-height: 100svh;
+    padding: 100px 18px 48px;
+  }
+
+  .wedding-quiz-page > .wedding-quiz-shell::before {
+    top: 12%;
+    left: -55px;
+  }
+
+  .wedding-quiz-page > .wedding-quiz-shell::after {
+    right: -24px;
+    bottom: 7%;
+  }
+
+  .wedding-quiz-progress {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wedding-quiz-progress-track {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-quiz-progress-track span {
+    transition: none;
+  }
+}

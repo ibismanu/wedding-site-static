@@ -1,0 +1,11 @@
+name = "manuealbi-rsvp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_REPO = "TUO-UTENTE/manuealbi-rsvp"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGIN = "https://TUO-UTENTE.github.io"
+
+# Il token NON va scritto qui: impostalo come segreto con
+#   npx wrangler secret put GITHUB_TOKEN

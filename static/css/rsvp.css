@@ -1,0 +1,322 @@
+.wedding-rsvp-page > .wedding-rsvp-shell {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 120px 24px 72px;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(211, 224, 234, .45), transparent 34%),
+    #f2f0eb;
+}
+
+.wedding-rsvp-page > .wedding-rsvp-shell::before,
+.wedding-rsvp-page > .wedding-rsvp-shell::after {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border: 1px solid rgba(154, 128, 100, .24);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.wedding-rsvp-page > .wedding-rsvp-shell::before {
+  top: 16%;
+  left: 8%;
+}
+
+.wedding-rsvp-page > .wedding-rsvp-shell::after {
+  right: 8%;
+  bottom: 12%;
+  width: 82px;
+  height: 82px;
+}
+
+.wedding-rsvp-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+}
+
+.wedding-rsvp-intro {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.wedding-rsvp-intro h1,
+.wedding-rsvp-success h2 {
+  margin: 0;
+  color: var(--wedding-ink);
+  font-family: romantica, Georgia, serif;
+  font-size: clamp(3.4rem, 9vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.wedding-rsvp-lead {
+  max-width: 560px;
+  margin: 18px auto 0;
+  color: var(--wedding-muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.wedding-rsvp-card,
+.wedding-rsvp-success {
+  padding: clamp(26px, 5vw, 48px);
+  border: 1px solid rgba(154, 128, 100, .24);
+  background: rgba(250, 249, 246, .94);
+  box-shadow: 0 18px 60px rgba(32, 38, 33, .08);
+}
+
+.wedding-rsvp-field {
+  position: relative;
+  margin-bottom: 27px;
+}
+
+.wedding-rsvp-field > label,
+.wedding-rsvp-fieldset legend {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--wedding-ink);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.wedding-rsvp-field input,
+.wedding-rsvp-field select,
+.wedding-rsvp-child input,
+.wedding-rsvp-child select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid rgba(51, 58, 53, .28);
+  border-radius: 0;
+  background: #fff;
+  color: var(--wedding-ink);
+  font: inherit;
+}
+
+.wedding-rsvp-field input:focus,
+.wedding-rsvp-field select:focus,
+.wedding-rsvp-child input:focus,
+.wedding-rsvp-child select:focus,
+.wedding-rsvp-choice input:focus-visible,
+.wedding-rsvp-add-child:focus-visible,
+.wedding-rsvp-submit:focus-visible {
+  outline: 2px solid var(--wedding-accent);
+  outline-offset: 3px;
+}
+
+.wedding-rsvp-hint {
+  margin: 9px 0 0;
+  color: var(--wedding-muted);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.wedding-rsvp-suggestions {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid rgba(51, 58, 53, .28);
+  background: #fff;
+  list-style: none;
+}
+
+.wedding-rsvp-suggestions button {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: #fff;
+  color: var(--wedding-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wedding-rsvp-suggestions button:hover,
+.wedding-rsvp-suggestions button:focus-visible {
+  background: #f2f0eb;
+}
+
+.wedding-rsvp-fieldset {
+  min-width: 0;
+  margin: 0 0 27px;
+  padding: 0;
+  border: 0;
+}
+
+.wedding-rsvp-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wedding-rsvp-choice {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border: 1px solid rgba(51, 58, 53, .24);
+  color: var(--wedding-ink);
+  cursor: pointer;
+}
+
+.wedding-rsvp-choice input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--wedding-accent);
+}
+
+.wedding-rsvp-children {
+  margin: 4px 0 27px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(51, 58, 53, .14);
+}
+
+.wedding-rsvp-children-toggle {
+  width: fit-content;
+}
+
+.wedding-rsvp-child-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.wedding-rsvp-child {
+  display: grid;
+  grid-template-columns: minmax(100px, .7fr) minmax(180px, 1.3fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(154, 128, 100, .24);
+  background: #fff;
+}
+
+.wedding-rsvp-child label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--wedding-ink);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.wedding-rsvp-remove-child {
+  min-height: 45px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #82574d;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.wedding-rsvp-add-child {
+  margin-top: 14px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--wedding-accent);
+  background: transparent;
+  color: var(--wedding-ink);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wedding-rsvp-message {
+  min-height: 1.5em;
+  margin: 0;
+  color: #82574d;
+  font-size: .92rem;
+}
+
+.wedding-rsvp-submit {
+  margin-top: 12px;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wedding-rsvp-submit:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.wedding-rsvp-success {
+  text-align: center;
+}
+
+.wedding-rsvp-success h2 {
+  margin: 8px 0 15px;
+}
+
+.wedding-rsvp-success > p:not(.wedding-eyebrow) {
+  color: var(--wedding-muted);
+  line-height: 1.7;
+}
+
+.wedding-rsvp-success .wedding-button {
+  margin-top: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  #main-navbar .wedding-menu {
+    background: rgba(250, 249, 246, .98);
+  }
+
+  #main-navbar .wedding-menu a,
+  #main-navbar .wedding-menu-placeholder {
+    border-color: rgba(51, 58, 53, .14);
+  }
+
+  #main-navbar .wedding-menu .wedding-menu-rsvp {
+    border-color: rgba(51, 58, 53, .55);
+  }
+}
+
+@media (max-width: 600px) {
+  .wedding-rsvp-page > .wedding-rsvp-shell {
+    min-height: 100svh;
+    padding: 100px 18px 48px;
+  }
+
+  .wedding-rsvp-page > .wedding-rsvp-shell::before {
+    top: 12%;
+    left: -55px;
+  }
+
+  .wedding-rsvp-page > .wedding-rsvp-shell::after {
+    right: -24px;
+    bottom: 7%;
+  }
+
+  .wedding-rsvp-child {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .wedding-rsvp-remove-child {
+    justify-self: start;
+    padding: 4px 0;
+  }
+}
