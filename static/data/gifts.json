@@ -1,0 +1,14 @@
+[
+  {
+    "id": "bicchieri-godis",
+    "title": "Bicchieri IKEA GODIS",
+    "cost": 10,
+    "image": "static/images/listanozze/bicchieri ikea GODIS.png"
+  },
+  {
+    "id": "piatti-krustistel",
+    "title": "Piatti IKEA KRUSTISTEL",
+    "cost": 70,
+    "image": "static/images/listanozze/piatti Ikea KRUSTISTEL.png"
+  }
+]

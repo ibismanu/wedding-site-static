@@ -242,8 +242,7 @@ html {
   transform: rotate(45deg);
 }
 
-.wedding-intro,
-.wedding-stay {
+.wedding-intro {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -255,7 +254,6 @@ html {
 
 .wedding-intro h2,
 .wedding-event-copy h2,
-.wedding-stay h2,
 .wedding-gallery h2,
 .wedding-rsvp h2 {
   margin: 0;
@@ -266,7 +264,6 @@ html {
 }
 
 .wedding-intro > p:not(.wedding-eyebrow),
-.wedding-stay > p:not(.wedding-eyebrow),
 .wedding-rsvp > p:not(.wedding-eyebrow) {
   max-width: 520px;
   margin: 22px auto 0;
@@ -294,23 +291,6 @@ html {
   font-size: 4.4rem;
   font-weight: 400;
   line-height: 1;
-}
-
-.wedding-text-link {
-  display: inline-block;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--wedding-accent);
-  color: var(--wedding-ink);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .15em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.wedding-text-link span {
-  margin-left: 9px;
-  color: var(--wedding-accent);
 }
 
 .wedding-event {
@@ -394,12 +374,6 @@ html {
 
 .wedding-button span {
   margin-left: 14px;
-}
-
-.wedding-stay {
-  padding-top: 100px;
-  padding-bottom: 105px;
-  background: #f2f0eb;
 }
 
 .wedding-gallery {
@@ -639,6 +613,275 @@ html {
   text-transform: uppercase;
 }
 
+.wedding-gifts {
+  min-height: max(600px, 100svh);
+  padding: clamp(70px, 9vw, 120px) 5vw;
+  background: #f2f0eb;
+}
+
+.wedding-gifts-header {
+  max-width: 700px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.wedding-gifts-header h1,
+.wedding-gifts-header h2,
+.wedding-gift-dialog-copy h2 {
+  margin: 0;
+  font-family: romantica, Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4.3rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.wedding-gifts-header > p:last-child {
+  max-width: 520px;
+  margin: 22px auto 0;
+  color: var(--wedding-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.wedding-iban {
+  display: flex;
+  max-width: 760px;
+  margin: 0 auto 52px;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid rgba(51, 58, 53, .18);
+  border-bottom: 1px solid rgba(51, 58, 53, .18);
+  padding: 22px 0;
+}
+
+.wedding-iban > span {
+  color: var(--wedding-accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.wedding-iban-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--wedding-ink);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wedding-iban-copy strong {
+  overflow-wrap: anywhere;
+  letter-spacing: .08em;
+}
+
+.wedding-iban-copy > span {
+  flex: 0 0 auto;
+  color: var(--wedding-accent);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.wedding-gifts-grid {
+  display: grid;
+  max-width: 1120px;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 34px);
+}
+
+.wedding-gift-card {
+  overflow: hidden;
+  border: 1px solid rgba(51, 58, 53, .12);
+  background: var(--wedding-paper);
+  text-align: left;
+}
+
+.wedding-gift-card-image {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 32vw, 390px);
+  padding: 0;
+  border: 0;
+  background: #e7e4dd;
+  cursor: pointer;
+}
+
+.wedding-gift-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.wedding-gift-card-image:hover img {
+  transform: scale(1.025);
+}
+
+.wedding-gift-card-copy {
+  padding: 24px;
+}
+
+.wedding-gift-card h3 {
+  min-height: 2.4em;
+  margin: 0 0 10px;
+  font-family: champagne-limousine, Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.wedding-gift-card-cost {
+  margin: 0 0 18px;
+  color: var(--wedding-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.wedding-gift-card .wedding-button {
+  width: 100%;
+  text-align: center;
+}
+
+.wedding-gift-progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(51, 58, 53, .12);
+}
+
+.wedding-gift-progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wedding-accent);
+  transition: width .4s ease;
+}
+
+.wedding-gift-progress-label {
+  margin: 9px 0 0;
+  color: var(--wedding-muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.wedding-gift-dialog {
+  width: min(980px, calc(100vw - 32px));
+  max-height: calc(100svh - 32px);
+  padding: 0;
+  border: 0;
+  background: var(--wedding-paper);
+  color: var(--wedding-ink);
+}
+
+.wedding-gift-dialog::backdrop {
+  background: rgba(32, 38, 33, .72);
+}
+
+.wedding-gift-dialog-close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(51, 58, 53, .35);
+  border-radius: 50%;
+  background: var(--wedding-paper);
+  color: var(--wedding-ink);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wedding-gift-dialog-layout {
+  display: grid;
+  grid-template-columns: 46% 54%;
+}
+
+.wedding-gift-dialog-image {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100svh - 32px);
+  object-fit: cover;
+}
+
+.wedding-gift-dialog-copy {
+  padding: clamp(36px, 6vw, 70px);
+  overflow-y: auto;
+}
+
+.wedding-gift-dialog-copy h2 {
+  margin-bottom: 12px;
+}
+
+.wedding-gift-dialog-cost {
+  color: var(--wedding-accent);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.wedding-gift-dialog-message {
+  color: var(--wedding-muted);
+  line-height: 1.65;
+}
+
+.wedding-gift-progress {
+  margin: 26px 0;
+}
+
+.wedding-gift-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wedding-gift-form label {
+  color: var(--wedding-muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.wedding-gift-form input {
+  height: 48px;
+  border: 1px solid rgba(51, 58, 53, .35);
+  background: #fff;
+  padding: 0 14px;
+  color: var(--wedding-ink);
+  font: inherit;
+}
+
+.wedding-gift-form .wedding-button {
+  align-self: flex-start;
+  border-color: var(--wedding-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.wedding-gift-form-status {
+  min-height: 1.5em;
+  margin: 4px 0 0;
+  color: var(--wedding-muted);
+  font-size: .85rem;
+}
+
 #made-by-footer {
   padding: 18px 0 !important;
   background: #424a42 !important;
@@ -652,6 +895,16 @@ html {
 
 #made-by-footer a {
   color: #fff;
+}
+
+@media (max-width: 900px) {
+  .wedding-gifts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wedding-gift-dialog-layout {
+    grid-template-columns: 38% 62%;
+  }
 }
 
 @media (max-width: 900px) {
@@ -720,6 +973,39 @@ html {
 }
 
 @media (max-width: 600px) {
+  .wedding-gifts {
+    padding: 56px 18px;
+  }
+
+  .wedding-gifts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wedding-gift-card-image {
+    height: 300px;
+  }
+
+  .wedding-iban {
+    align-items: flex-start;
+  }
+
+  .wedding-iban-copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wedding-gift-dialog-layout {
+    display: block;
+  }
+
+  .wedding-gift-dialog-image {
+    height: 220px;
+  }
+
+  .wedding-gift-dialog-copy {
+    padding: 28px 22px 32px;
+  }
+
   .wedding-hero {
     min-height: 680px;
     min-height: max(600px, 100svh);
@@ -740,7 +1026,6 @@ html {
   }
 
   .wedding-intro,
-  .wedding-stay,
   .wedding-rsvp {
     padding: 50px 24px;
   }

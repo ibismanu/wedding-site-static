@@ -70,3 +70,33 @@
   text-decoration: none;
   cursor: pointer;
 } 
+.wedding-gifts-page {
+  background: #f2f0eb;
+}
+
+#main-navbar {
+  background: rgba(250, 249, 246, .97) !important;
+  box-shadow: 0 2px 16px rgba(32, 38, 33, .08);
+  color: var(--wedding-ink) !important;
+}
+
+#main-navbar .wedding-brand,
+#main-navbar .wedding-menu a,
+#main-navbar .wedding-menu-placeholder {
+  color: var(--wedding-ink);
+}
+
+#main-navbar .wedding-menu .wedding-menu-rsvp {
+  border-color: rgba(51, 58, 53, .55);
+}
+
+#main-navbar .wedding-menu-toggle span {
+  background: var(--wedding-ink);
+}
+
+@media (max-width: 900px) {
+  #main-navbar .wedding-menu {
+    background: rgba(250, 249, 246, .98);
+  }
+}
+

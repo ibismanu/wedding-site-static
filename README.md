@@ -12,7 +12,7 @@ in a private GitHub repository: see [worker/README.md](worker/README.md).
 | Home | `index.html` |
 | RSVP | `rsvp.html` (+ `static/js/config.js` con l'indirizzo del Worker) |
 | Quiz | `quiz.html` |
-| Lista nozze | `listanozze.html`, dati in `static/images/listanozze/listanozze.csv` |
+| Lista nozze | `listanozze.html`, dati in `static/data/gifts.json` |
 | Grazie | `thanks.html` |
 | Libretto messa | `cerimonia.html` → `static/messa.pdf` |
 
@@ -20,8 +20,10 @@ GitHub Pages serve anche gli indirizzi senza `.html` (`/rsvp`, `/quiz`, `/listan
 
 - **Foto della gallery:** aggiungi l'immagine in `static/images/photogallery/` e un
   blocco `<button class="wedding-gallery-item">` corrispondente in `index.html`.
-- **Regalo già fatto:** nel CSV della lista nozze sostituisci il nome dell'immagine
-  con la versione `_sold`.
+- **Aggiungere un oggetto:** inserisci l'immagine in `static/images/listanozze/` e
+  aggiungi titolo, costo e percorso immagine in `static/data/gifts.json`.
+- **Contributi raccolti:** vengono salvati dal Worker nel repository privato nel
+  file `gift-contributions.json` e nella cartella `gift-contributions/`.
 
 ## Pubblicazione su GitHub Pages
 

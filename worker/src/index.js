@@ -16,6 +16,7 @@
 const MENUS = ['Classico', 'Vegetariano', 'Senza glutine', 'Senza lattosio', 'Altro'];
 const CHILD_MENUS = [...MENUS, 'Bambino'];
 const GUESTS_PATH = 'invitati.json';
+const GIFTS_PATH = 'gift-contributions.json';
 const GUESTS_CACHE_MS = 60_000;
 
 let guestsCache = { names: null, loadedAt: 0 };
@@ -34,6 +35,12 @@ export default {
       }
       if (request.method === 'POST' && url.pathname === '/rsvp') {
         return await saveRsvp(request, env, cors);
+      }
+      if (request.method === 'GET' && url.pathname === '/gifts') {
+        return await getGiftContributions(env, cors);
+      }
+      if (request.method === 'POST' && url.pathname === '/gifts') {
+        return await addGiftContribution(request, env, cors);
       }
       return json({ error: 'Indirizzo non trovato.' }, 404, cors);
     } catch (error) {
@@ -54,6 +61,62 @@ async function searchGuests(url, env, cors) {
     .sort((a, b) => a.localeCompare(b, 'it'))
     .slice(0, 10);
   return json({ names }, 200, cors);
+}
+
+async function getGiftContributions(env, cors) {
+  const file = await getFile(env, GIFTS_PATH);
+  if (!file) {
+    return json({ contributions: {} }, 200, cors);
+  }
+  const data = JSON.parse(decodeBase64(file.content));
+  return json({ contributions: data && typeof data === 'object' ? data : {} }, 200, cors);
+}
+
+async function addGiftContribution(request, env, cors) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: 'Formato della richiesta non valido.' }, 415, cors);
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return json({ error: 'Contributo non valido.' }, 400, cors);
+  }
+
+  const giftId = typeof payload.giftId === 'string' ? payload.giftId.trim().slice(0, 80) : '';
+  const amount = Number(payload.amount);
+  const name = typeof payload.name === 'string' ? payload.name.trim().slice(0, 80) : '';
+  if (!giftId || !Number.isFinite(amount) || amount <= 0 || amount > 100000) {
+    return json({ error: 'Controlla l’oggetto e l’importo indicato.' }, 400, cors);
+  }
+
+  let contributions = {};
+  const file = await getFile(env, GIFTS_PATH);
+  if (file) {
+    const data = JSON.parse(decodeBase64(file.content));
+    if (data && typeof data === 'object') contributions = data;
+  }
+  const current = Number(contributions[giftId]?.amount);
+  contributions[giftId] = {
+    amount: (Number.isFinite(current) ? current : 0) + amount,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const record = {
+    giftId,
+    amount,
+    name,
+    registrato_il: new Date().toISOString(),
+  };
+  await writeFile(env, GIFTS_PATH, JSON.stringify(contributions, null, 2) + '\n',
+                  `Regalo: ${giftId} +${amount} EUR`);
+  await writeFile(env, `gift-contributions/${slugify(giftId)}-${Date.now()}.json`,
+                  JSON.stringify(record, null, 2) + '\n',
+                  `Contributo regalo: ${giftId}`);
+  return json({
+    message: 'Grazie! Il tuo contributo è stato registrato.',
+    contributions,
+  }, 200, cors);
 }
 
 async function saveRsvp(request, env, cors) {
