@@ -10,5 +10,11 @@
     "title": "Piatti IKEA KRUSTISTEL",
     "cost": 70,
     "image": "static/images/listanozze/piatti Ikea KRUSTISTEL.png"
+  },
+  {
+    "id": "giochi-societa",
+    "title": "Giochi di società",
+    "cost": 90,
+    "image": "static/images/listanozze/giochi di società.png"
   }
 ]

@@ -31,7 +31,10 @@
     };
   };
 
+  const isComplete = (gift) => gift.cost > 0 && getCollected(gift) >= gift.cost;
+
   const openGift = (gift) => {
+    if (isComplete(gift)) return;
     activeGift = gift;
     dialog.querySelector('.wedding-gift-dialog-image').src = gift.image;
     dialog.querySelector('.wedding-gift-dialog-image').alt = gift.title;
@@ -42,7 +45,9 @@
     dialog.querySelector('.wedding-gift-progress-bar').style.width = `${progress.percentage}%`;
     dialog.querySelector('.wedding-gift-progress-label').textContent = progress.label;
     dialog.querySelector('#gift-amount').value = '';
-    dialog.querySelector('.wedding-gift-form-status').textContent = '';
+    const status = dialog.querySelector('.wedding-gift-form-status');
+    status.textContent = '';
+    status.classList.remove('wedding-gift-form-status-success');
     dialog.showModal();
   };
 
@@ -54,8 +59,9 @@
       const progress = getProgress(gift);
       const card = document.createElement('article');
       card.className = 'wedding-gift-card';
+      if (isComplete(gift)) card.classList.add('wedding-gift-card-complete');
       card.innerHTML = `
-        <button class="wedding-gift-card-image" type="button" aria-label="Apri ${gift.title}">
+        <button class="wedding-gift-card-image" type="button" aria-label="Apri ${gift.title}" ${isComplete(gift) ? 'disabled' : ''}>
           <img src="${gift.image}" alt="${gift.title}" loading="lazy">
         </button>
         <div class="wedding-gift-card-copy">
@@ -63,7 +69,7 @@
           <p class="wedding-gift-card-cost">${gift.cost > 0 ? `Costo ${formatEuro(gift.cost)}` : 'Costo da indicare'}</p>
           <div class="wedding-gift-progress-track"><span class="wedding-gift-progress-bar" style="width:${progress.percentage}%"></span></div>
           <p class="wedding-gift-progress-label">${progress.label}</p>
-          <button class="wedding-button gift-open-button" type="button">Vedi oggetto <span aria-hidden="true">↗</span></button>
+          <button class="wedding-button gift-open-button" type="button" ${isComplete(gift) ? 'disabled' : ''}>${isComplete(gift) ? 'Raggiunto' : 'Vedi oggetto'} <span aria-hidden="true">${isComplete(gift) ? '✓' : '↗'}</span></button>
         </div>`;
       card.querySelectorAll('.wedding-gift-card-image, .gift-open-button')
         .forEach((button) => button.addEventListener('click', () => openGift(gift)));
@@ -117,10 +123,12 @@
     const name = String(new FormData(form).get('name') || '').trim();
     const status = form.querySelector('.wedding-gift-form-status');
     if (!Number.isFinite(amount) || amount <= 0) {
+      status.classList.remove('wedding-gift-form-status-success');
       status.textContent = 'Inserisci un importo valido.';
       return;
     }
     if (!apiUrl) {
+      status.classList.remove('wedding-gift-form-status-success');
       status.textContent = 'Il servizio dei contributi non è configurato.';
       return;
     }
@@ -138,14 +146,26 @@
         const progress = getProgress(activeGift);
         dialog.querySelector('.wedding-gift-progress-bar').style.width = `${progress.percentage}%`;
         dialog.querySelector('.wedding-gift-progress-label').textContent = progress.label;
-        status.textContent = data.message || 'Grazie! Il tuo contributo è stato registrato.';
+        status.classList.add('wedding-gift-form-status-success');
+        status.innerHTML = '<span>Grazie</span> <span aria-hidden="true">&hearts;</span>';
         const card = [...grid.querySelectorAll('.wedding-gift-card')]
           .find((element) => element.querySelector('h3')?.textContent === activeGift.title);
         if (card) {
           card.querySelector('.wedding-gift-progress-bar').style.width = `${progress.percentage}%`;
           card.querySelector('.wedding-gift-progress-label').textContent = progress.label;
+          if (isComplete(activeGift)) {
+            card.classList.add('wedding-gift-card-complete');
+            card.querySelectorAll('.wedding-gift-card-image, .gift-open-button')
+              .forEach((button) => {
+                button.disabled = true;
+                button.setAttribute('aria-disabled', 'true');
+              });
+            const openButton = card.querySelector('.gift-open-button');
+            openButton.innerHTML = 'Raggiunto <span aria-hidden="true">✓</span>';
+          }
         }
       }).catch((error) => {
+        status.classList.remove('wedding-gift-form-status-success');
         status.textContent = error.message || 'Impossibile registrare il contributo.';
       }).finally(() => {
         submitButton.disabled = false;

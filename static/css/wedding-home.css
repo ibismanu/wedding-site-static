@@ -626,13 +626,20 @@ html {
 }
 
 .wedding-gifts-header h1,
-.wedding-gifts-header h2,
-.wedding-gift-dialog-copy h2 {
+.wedding-gifts-header h2 {
   margin: 0;
   font-family: romantica, Georgia, serif;
   font-size: clamp(2.6rem, 5vw, 4.3rem);
   font-weight: 400;
   line-height: 1.08;
+}
+
+.wedding-gift-dialog-copy h2 {
+  margin: 0;
+  font-family: champagne-limousine, Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .wedding-gifts-header > p:last-child {
@@ -725,6 +732,16 @@ html {
 
 .wedding-gift-card-image:hover img {
   transform: scale(1.025);
+}
+
+.wedding-gift-card-complete {
+  opacity: .45;
+}
+
+.wedding-gift-card-complete .wedding-gift-card-image,
+.wedding-gift-card-complete .gift-open-button {
+  cursor: default;
+  pointer-events: none;
 }
 
 .wedding-gift-card-copy {
@@ -880,6 +897,24 @@ html {
   margin: 4px 0 0;
   color: var(--wedding-muted);
   font-size: .85rem;
+}
+
+.wedding-gift-form-status-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 96px;
+  color: var(--wedding-accent);
+  font-family: romantica, Georgia, serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.wedding-gift-form-status-success > span:last-child {
+  font-family: Georgia, serif;
+  font-size: .7em;
 }
 
 #made-by-footer {
