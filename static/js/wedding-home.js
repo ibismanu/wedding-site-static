@@ -138,13 +138,22 @@
   const sections = page ? [...page.querySelectorAll(':scope > section[id]')] : [];
   let pendingHashTarget = null;
 
-  const scrollToSection = (section, behavior) => {
-    let documentTop = 0;
-    let element = section;
-    while (element && element !== document.body) {
-      documentTop += element.offsetTop;
-      element = element.offsetParent;
+  // Sections are position: sticky, so their measured position is where they
+  // are currently stuck, not their place in the document flow. Temporarily
+  // disable sticky (synchronously, so nothing is painted) to measure it.
+  const naturalDocumentTop = (section) => {
+    const previous = sections.map((element) => element.style.position);
+    sections.forEach((element) => { element.style.position = 'relative'; });
+    let top = 0;
+    for (let element = section; element; element = element.offsetParent) {
+      top += element.offsetTop;
     }
+    sections.forEach((element, index) => { element.style.position = previous[index]; });
+    return top;
+  };
+
+  const scrollToSection = (section, behavior) => {
+    const documentTop = naturalDocumentTop(section);
 
     const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     window.scrollTo({

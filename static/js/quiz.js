@@ -28,6 +28,11 @@
       correctAnswer: 1,
     },
     {
+      question: 'Qual è il motivo di maggior litigio?',
+      answers: ['Le pulizie', 'Il burraco', 'I soldi'],
+      correctAnswer: 0,
+    },
+    {
       question: 'Chi è più propenso ad essere arrestato?',
       answers: ['Albi', 'Manu'],
       correctAnswer: 1,
