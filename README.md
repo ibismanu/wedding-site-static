@@ -1,4 +1,4 @@
-# Albi e Manu - Wedding website
+# Manu e Albi - Wedding website
 The website I used for my wedding!
 
 Static site (HTML, CSS, JavaScript, [Bootstrap](https://getbootstrap.com/)) hosted for free on **GitHub Pages**.

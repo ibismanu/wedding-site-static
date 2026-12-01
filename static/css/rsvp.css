@@ -286,6 +286,11 @@
 
   #main-navbar .wedding-menu a,
   #main-navbar .wedding-menu-placeholder {
+    color: var(--wedding-ink);
+  }
+
+  #main-navbar .wedding-menu a,
+  #main-navbar .wedding-menu-placeholder {
     border-color: rgba(51, 58, 53, .14);
   }
 

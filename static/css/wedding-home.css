@@ -27,10 +27,11 @@
   position: sticky;
   top: 0;
   min-height: max(600px, 100svh);
+  border-radius: 0;
 }
 
 .wedding-page > section + section {
-  border-radius: 16px 16px 0 0;
+  border-radius: 0;
   box-shadow: 0 -16px 42px rgba(32, 38, 33, .14);
 }
 
@@ -263,6 +264,17 @@ html {
   line-height: 1.08;
 }
 
+.wedding-intro h2 {
+  max-width: 900px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.4;
+}
+
+.wedding-intro-emphasis {
+  font-family: romantica, Georgia, serif;
+}
+
 .wedding-intro > p:not(.wedding-eyebrow),
 .wedding-rsvp > p:not(.wedding-eyebrow) {
   max-width: 520px;
@@ -270,6 +282,12 @@ html {
   color: var(--wedding-muted);
   font-size: 1.05rem;
   line-height: 1.8;
+}
+
+.wedding-intro > .wedding-intro-attribution {
+  margin-top: 12px;
+  font-family: Arial, sans-serif;
+  font-size: .9rem;
 }
 
 .wedding-date-lockup {

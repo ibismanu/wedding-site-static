@@ -47,7 +47,7 @@ var elements = `
       <div class="text-left">
       <p>Se vuoi contribuire a questo regalo puoi fare un bonifico a:</p>
       <p><strong>Intestatario:</strong><br> Benedetta Rossi
-         <br><strong>Causale:</strong><br> regalo di nozze Albi e Manu - LaTuaFirma
+         <br><strong>Causale:</strong><br> regalo di nozze Manu e Albi - LaTuaFirma
          <br><strong>IBAN:</strong> <br><a class="dark-link copy-link">IT61M0538737381000042042522</a></p>
       </div>
       <div class="position-relative">
