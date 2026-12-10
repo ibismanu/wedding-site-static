@@ -756,6 +756,31 @@ html {
   text-transform: uppercase;
 }
 
+.wedding-iban-owner {
+  display: flex;
+  max-width: 760px;
+  margin: -36px auto 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--wedding-ink);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.wedding-iban-owner > span {
+  color: var(--wedding-accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.wedding-iban-owner strong {
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+
 .wedding-gifts-grid {
   display: grid;
   max-width: 1120px;
@@ -936,13 +961,23 @@ html {
   text-transform: uppercase;
 }
 
-.wedding-gift-form input {
+.wedding-gift-form input,
+.wedding-gift-form textarea {
   height: 48px;
   border: 1px solid rgba(51, 58, 53, .35);
   background: #fff;
   padding: 0 14px;
   color: var(--wedding-ink);
   font: inherit;
+}
+
+.wedding-gift-form textarea {
+  height: auto;
+  min-height: 112px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .wedding-gift-form .wedding-button {
@@ -979,11 +1014,10 @@ html {
 
 #made-by-footer {
   padding: 18px 0 !important;
-  background: #424a42 !important;
+  background: #7D877C !important;
   color: rgba(255, 255, 255, .7) !important;
   font-size: .75rem;
 }
-
 #made-by-footer p {
   margin: 0;
 }
@@ -1086,6 +1120,10 @@ html {
 
   .wedding-iban-copy {
     flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wedding-iban-owner {
     align-items: flex-start;
   }
 

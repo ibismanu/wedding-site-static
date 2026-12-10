@@ -48,6 +48,14 @@
           <span aria-hidden="true">Copia</span>
         </button>
       </div>
+      <p class="wedding-iban-owner">
+        <span>Intestatari</span>
+        <strong>Alberto Artoni ed Emanuela Dotti</strong>
+      </p>
+
+      <div class="wedding-gifts-header">
+        <p>La lista è in fase di aggiornamento</p>
+      </div>
 
       <div class="wedding-gifts-grid" aria-label="Lista nozze"></div>
     </section>
@@ -73,6 +81,8 @@
             <input id="gift-name" name="name" type="text" maxlength="80" autocomplete="name">
             <label for="gift-amount">Importo bonifico (&euro;)</label>
             <input id="gift-amount" name="amount" type="number" min="1" step="1" inputmode="decimal" required>
+            <label for="gift-wish">Augurio agli sposi (facoltativo)</label>
+            <textarea id="gift-wish" name="wish" maxlength="500" rows="4"></textarea>
             <button class="wedding-button" type="submit">Segnala il mio contributo <span aria-hidden="true">↗</span></button>
             <p class="wedding-gift-form-status" role="status"></p>
           </form>
@@ -90,6 +100,6 @@
   <script src="static/js/scrolling-nav.js"></script>
   <script src="static/js/wedding-home.js"></script>
   <script src="static/js/config.js"></script>
-  <script src="static/js/gifts.js"></script>
+  <script src="static/js/gifts.js?v=20261210"></script>
 </body>
 </html>

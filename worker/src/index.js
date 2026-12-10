@@ -86,6 +86,7 @@ async function addGiftContribution(request, env, cors) {
   const giftId = typeof payload.giftId === 'string' ? payload.giftId.trim().slice(0, 80) : '';
   const amount = Number(payload.amount);
   const name = typeof payload.name === 'string' ? payload.name.trim().slice(0, 80) : '';
+  const wish = typeof payload.wish === 'string' ? payload.wish.trim().slice(0, 500) : '';
   if (!giftId || !Number.isFinite(amount) || amount <= 0 || amount > 100000) {
     return json({ error: 'Controlla l’oggetto e l’importo indicato.' }, 400, cors);
   }
@@ -97,15 +98,26 @@ async function addGiftContribution(request, env, cors) {
     if (data && typeof data === 'object') contributions = data;
   }
   const current = Number(contributions[giftId]?.amount);
+  const wishes = Array.isArray(contributions[giftId]?.wishes)
+    ? contributions[giftId].wishes
+    : [];
   contributions[giftId] = {
     amount: (Number.isFinite(current) ? current : 0) + amount,
     updatedAt: new Date().toISOString(),
+    wishes: wish
+      ? [...wishes, {
+          name,
+          wish,
+          registrato_il: new Date().toISOString(),
+        }]
+      : wishes,
   };
 
   const record = {
     giftId,
     amount,
     name,
+    augurio: wish,
     registrato_il: new Date().toISOString(),
   };
   await writeFile(env, GIFTS_PATH, JSON.stringify(contributions, null, 2) + '\n',

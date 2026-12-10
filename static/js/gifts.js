@@ -44,7 +44,9 @@
     const progress = getProgress(gift);
     dialog.querySelector('.wedding-gift-progress-bar').style.width = `${progress.percentage}%`;
     dialog.querySelector('.wedding-gift-progress-label').textContent = progress.label;
+    dialog.querySelector('#gift-name').value = '';
     dialog.querySelector('#gift-amount').value = '';
+    dialog.querySelector('#gift-wish').value = '';
     const status = dialog.querySelector('.wedding-gift-form-status');
     status.textContent = '';
     status.classList.remove('wedding-gift-form-status-success');
@@ -77,7 +79,7 @@
     });
   };
 
-  fetch('static/data/gifts.json')
+  fetch('static/data/gifts.json?v=20261210')
     .then((response) => {
       if (!response.ok) throw new Error('Lista nozze non disponibile');
       return response.json();
@@ -92,7 +94,7 @@
       .then((response) => response.ok ? response.json() : {})
       .then((giftData) => {
         contributions = giftData.contributions || {};
-        fetch('static/data/gifts.json')
+        fetch('static/data/gifts.json?v=20261210')
           .then((response) => response.ok ? response.json() : [])
           .then(renderGifts)
           .catch(() => {});
@@ -119,8 +121,10 @@
     event.preventDefault();
     if (!activeGift) return;
     const form = event.currentTarget;
-    const amount = Number(new FormData(form).get('amount'));
-    const name = String(new FormData(form).get('name') || '').trim();
+    const formData = new FormData(form);
+    const amount = Number(formData.get('amount'));
+    const name = String(formData.get('name') || '').trim();
+    const wish = String(formData.get('wish') || '').trim();
     const status = form.querySelector('.wedding-gift-form-status');
     if (!Number.isFinite(amount) || amount <= 0) {
       status.classList.remove('wedding-gift-form-status-success');
@@ -138,7 +142,7 @@
     fetch(`${apiUrl}/gifts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ giftId: activeGift.id, amount, name }),
+      body: JSON.stringify({ giftId: activeGift.id, amount, name, wish }),
     }).then((response) => response.json().then((data) => ({ ok: response.ok, data })))
       .then(({ ok, data }) => {
         if (!ok) throw new Error(data.error || 'Impossibile registrare il contributo.');

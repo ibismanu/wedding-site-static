@@ -1,20 +1,45 @@
 [
   {
-    "id": "bicchieri-godis",
-    "title": "Bicchieri IKEA GODIS",
-    "cost": 10,
-    "image": "static/images/listanozze/bicchieri ikea GODIS.png"
-  },
-  {
-    "id": "piatti-krustistel",
-    "title": "Piatti IKEA KRUSTISTEL",
-    "cost": 70,
-    "image": "static/images/listanozze/piatti Ikea KRUSTISTEL.png"
+    "id": "universal-studios",
+    "title": "Ingresso Universal Studios Giappone",
+    "cost": 100,
+    "image": "static/images/listanozze/universal-studios.jpg"
   },
   {
     "id": "giochi-societa",
     "title": "Giochi di società",
-    "cost": 90,
-    "image": "static/images/listanozze/giochi di società.png"
+    "cost": 60,
+    "image": "static/images/listanozze/giochi di società.jpg"
+  },
+  {
+    "id": "dyson",
+    "title": "Dyson",
+    "cost": 370,
+    "image": "static/images/listanozze/Dyson V8 Origin.png"
+  },
+  {
+    "id": "albero-natale",
+    "title": "Albero di Natale",
+    "cost": 80,
+    "image": "static/images/listanozze/albero di Natale.png"
+  },
+  {
+    "id": "set-coltelli",
+    "title": "Set di coltelli",
+    "cost": 50,
+    "image": "static/images/listanozze/set-coltelli.png"
+  },
+  {
+    "id": "asse-da-stiro",
+    "title": "Asse da stiro",
+    "cost": 100,
+    "image": "static/images/listanozze/asse-da-stiro.png"
+  },
+  {
+    "id": "tazze",
+    "title": "Tazze e Tazzine",
+    "cost": 55,
+    "image": "static/images/listanozze/tazze e tazzine.png"
   }
+
 ]

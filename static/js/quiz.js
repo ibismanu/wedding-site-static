@@ -28,15 +28,20 @@
       correctAnswer: 1,
     },
     {
-      question: 'Qual è il motivo di maggior litigio?',
-      answers: ['Le pulizie', 'Il burraco', 'I soldi'],
-      correctAnswer: 0,
-    },
-    {
       question: 'Chi è più propenso ad essere arrestato?',
       answers: ['Albi', 'Manu'],
       correctAnswer: 1,
       image: 'static/images/quiz/quiz_07.jpg',
+    },
+    {
+      question: 'Quale di queste persone non ha mai risposto alla Manu?',
+      answers: ['Enzo Miccio', 'Moretti, sindaco di S.Ilario', 'Francesco Costa'],
+      correctAnswer: 1,
+    },
+    {
+      question: 'Quale di questi cantanti/band piace sia ad Albi che alla Manu?',
+      answers: ['Taylor Swift', 'Linkin Park', 'Mahmood', 'Chieffo'],
+      correctAnswer: 0,
     },
   ];
 
@@ -143,7 +148,7 @@
     resultTitle.textContent = `${score} su ${questions.length} risposte giuste!`;
     resultCopy.textContent = score === questions.length
       ? 'Ci conosci davvero bene. Non vediamo l’ora di festeggiare insieme!'
-      : 'Grazie per aver giocato! Ora sai qualcosa in più sul nostro grande giorno.';
+      : 'Grazie per aver giocato!';
     restartButton.focus();
   };
 
